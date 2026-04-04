@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@RequestMapping("/session-entry")
+@RequestMapping("/sessionEntry")
 public interface ISessionEntryController {
 
     @GetMapping(produces = "application/json")
@@ -28,5 +28,12 @@ public interface ISessionEntryController {
 
     @DeleteMapping("/{id}")
     ResponseEntity<Void> deleteSessionEntry(@PathVariable("id") UUID id);
+
+    @GetMapping(value = "/session/{sessionId}", produces = "application/json")
+    ResponseEntity<List<SessionEntryDDTO>> getEntriesForSession(@PathVariable("sessionId") UUID sessionId);
+
+    @PostMapping(value = "/session/{sessionId}", consumes = "application/json", produces = "application/json")
+    @ResponseStatus(HttpStatus.CREATED)
+    ResponseEntity<SessionEntryDDTO> addSessionEntryToSession(@PathVariable("sessionId") UUID sessionId, @Valid @RequestBody SessionEntryADTO sessionEntryADTO);
 }
 

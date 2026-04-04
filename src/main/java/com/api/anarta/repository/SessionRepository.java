@@ -56,6 +56,22 @@ public class SessionRepository implements ISessionRepository {
     }
 
     @Override
+    public List<Session> findByPersonId(UUID personId) {
+        return storage.values().stream()
+            .filter(session -> personId.equals(session.getPersonId()))
+            .sorted(Comparator.comparing(Session::getId))
+            .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
+    }
+
+    @Override
+    public List<Session> findByRoutineId(UUID routineId) {
+        return storage.values().stream()
+            .filter(session -> routineId.equals(session.getRoutineId()))
+            .sorted(Comparator.comparing(Session::getId))
+            .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
+    }
+
+    @Override
     public Session save(Session session) {
         UUID id = session.getId();
         if (id == null) {

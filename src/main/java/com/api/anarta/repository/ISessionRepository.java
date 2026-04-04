@@ -12,6 +12,10 @@ public interface ISessionRepository {
 
     Optional<Session> findById(UUID id);
 
+    List<Session> findByPersonId(UUID personId);
+
+    List<Session> findByRoutineId(UUID routineId);
+
     Session save(Session session);
 
     void deleteById(UUID id);

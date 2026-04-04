@@ -2,6 +2,9 @@ package com.api.anarta.controller;
 
 import com.api.anarta.dto.person.PersonADTO;
 import com.api.anarta.dto.person.PersonDDTO;
+import com.api.anarta.dto.routine.RoutineDDTO;
+import com.api.anarta.dto.session.SessionDDTO;
+import com.api.anarta.dto.session.SessionSummaryDDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,4 +34,16 @@ public interface IPersonController {
 
     @DeleteMapping("/{id}")
     ResponseEntity<Void> deletePerson(@PathVariable("id") UUID id);
+
+    @GetMapping(value = "/{id}/sessions", produces = "application/json")
+    ResponseEntity<List<SessionDDTO>> getSessionsForPerson(@PathVariable("id") UUID id);
+
+    @GetMapping(value = "/{id}/routines", produces = "application/json")
+    ResponseEntity<List<RoutineDDTO>> getRoutinesForPerson(@PathVariable("id") UUID id);
+
+    @PostMapping(value = "/{id}/routines/{routineId}", produces = "application/json")
+    ResponseEntity<PersonDDTO> assignRoutineToPerson(@PathVariable("id") UUID id, @PathVariable("routineId") UUID routineId);
+
+    @GetMapping(value = "/{id}/sessions/latest", produces = "application/json")
+    ResponseEntity<SessionSummaryDDTO> getLatestSessionSummaryForPerson(@PathVariable("id") UUID id);
 }

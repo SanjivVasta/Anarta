@@ -55,6 +55,14 @@ public class SessionEntryRepository implements ISessionEntryRepository {
     }
 
     @Override
+    public List<SessionEntry> findBySessionId(UUID sessionId) {
+        return storage.values().stream()
+            .filter(entry -> sessionId.equals(entry.getSessionId()))
+            .sorted(Comparator.comparing(SessionEntry::getId))
+            .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
+    }
+
+    @Override
     public SessionEntry save(SessionEntry entry) {
         UUID id = entry.getId();
         if (id == null) {

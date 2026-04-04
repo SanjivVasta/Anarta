@@ -2,6 +2,7 @@ package com.api.anarta.controller;
 
 import com.api.anarta.dto.routine.RoutineADTO;
 import com.api.anarta.dto.routine.RoutineDDTO;
+import com.api.anarta.dto.session.SessionDDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,5 +29,11 @@ public interface IRoutineController {
 
     @DeleteMapping("/{id}")
     ResponseEntity<Void> deleteRoutine(@PathVariable("id") UUID id);
+
+    @GetMapping(value = "/{id}/sessions", produces = "application/json")
+    ResponseEntity<List<SessionDDTO>> getSessionsForRoutine(@PathVariable("id") UUID id);
+
+    @PutMapping(value = "/{id}/sessions/{sessionId}", produces = "application/json")
+    ResponseEntity<SessionDDTO> addSessionToRoutine(@PathVariable("id") UUID routineId, @PathVariable("sessionId") UUID sessionId);
 }
 

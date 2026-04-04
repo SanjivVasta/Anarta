@@ -2,6 +2,10 @@ package com.api.anarta.controller;
 
 import com.api.anarta.dto.session.SessionADTO;
 import com.api.anarta.dto.session.SessionDDTO;
+import com.api.anarta.dto.session.SessionSummaryDDTO;
+import com.api.anarta.dto.sessionentry.SessionEntryADTO;
+import com.api.anarta.dto.sessionentry.SessionEntryDDTO;
+import com.api.anarta.service.ISessionEntryService;
 import com.api.anarta.service.ISessionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,6 +20,7 @@ import java.util.UUID;
 public class SessionController implements ISessionController {
 
     private final ISessionService sessionService;
+    private final ISessionEntryService sessionEntryService;
 
     @Override
     public ResponseEntity<List<SessionDDTO>> getAllSessions() {
@@ -41,6 +46,32 @@ public class SessionController implements ISessionController {
     public ResponseEntity<Void> deleteSession(UUID id) {
         sessionService.deleteSession(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<SessionDDTO> addSessionToRoutine(UUID sessionId, UUID routineId) {
+        return ResponseEntity.ok(sessionService.addSessionToRoutine(sessionId, routineId));
+    }
+
+    @Override
+    public ResponseEntity<SessionDDTO> removeRoutineFromSession(UUID sessionId) {
+        return ResponseEntity.ok(sessionService.removeRoutineFromSession(sessionId));
+    }
+
+    @Override
+    public ResponseEntity<SessionSummaryDDTO> getSessionSummary(UUID sessionId) {
+        return ResponseEntity.ok(sessionService.getSessionSummary(sessionId));
+    }
+
+    @Override
+    public ResponseEntity<List<SessionEntryDDTO>> getEntriesForSession(UUID sessionId) {
+        return ResponseEntity.ok(sessionEntryService.getEntriesForSession(sessionId));
+    }
+
+    @Override
+    public ResponseEntity<SessionEntryDDTO> addSessionEntryToSession(UUID sessionId, SessionEntryADTO sessionEntryADTO) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(sessionEntryService.addSessionEntryToSession(sessionId, sessionEntryADTO));
     }
 }
 

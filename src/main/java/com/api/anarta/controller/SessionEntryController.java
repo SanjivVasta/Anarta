@@ -42,6 +42,17 @@ public class SessionEntryController implements ISessionEntryController {
         sessionEntryService.deleteSessionEntry(id);
         return ResponseEntity.noContent().build();
     }
+
+    @Override
+    public ResponseEntity<List<SessionEntryDDTO>> getEntriesForSession(UUID sessionId) {
+        return ResponseEntity.ok(sessionEntryService.getEntriesForSession(sessionId));
+    }
+
+    @Override
+    public ResponseEntity<SessionEntryDDTO> addSessionEntryToSession(UUID sessionId, SessionEntryADTO sessionEntryADTO) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(sessionEntryService.addSessionEntryToSession(sessionId, sessionEntryADTO));
+    }
 }
 
 

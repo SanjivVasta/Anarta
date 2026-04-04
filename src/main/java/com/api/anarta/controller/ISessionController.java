@@ -2,6 +2,9 @@ package com.api.anarta.controller;
 
 import com.api.anarta.dto.session.SessionADTO;
 import com.api.anarta.dto.session.SessionDDTO;
+import com.api.anarta.dto.session.SessionSummaryDDTO;
+import com.api.anarta.dto.sessionentry.SessionEntryADTO;
+import com.api.anarta.dto.sessionentry.SessionEntryDDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,5 +31,21 @@ public interface ISessionController {
 
     @DeleteMapping("/{id}")
     ResponseEntity<Void> deleteSession(@PathVariable("id") UUID id);
+
+    @PutMapping(value = "/{sessionId}/routine/{routineId}", produces = "application/json")
+    ResponseEntity<SessionDDTO> addSessionToRoutine(@PathVariable("sessionId") UUID sessionId, @PathVariable("routineId") UUID routineId);
+
+    @DeleteMapping(value = "/{sessionId}/routine", produces = "application/json")
+    ResponseEntity<SessionDDTO> removeRoutineFromSession(@PathVariable("sessionId") UUID sessionId);
+
+    @GetMapping(value = "/{sessionId}/summary", produces = "application/json")
+    ResponseEntity<SessionSummaryDDTO> getSessionSummary(@PathVariable("sessionId") UUID sessionId);
+
+    @GetMapping(value = "/{sessionId}/entries", produces = "application/json")
+    ResponseEntity<List<SessionEntryDDTO>> getEntriesForSession(@PathVariable("sessionId") UUID sessionId);
+
+    @PostMapping(value = "/{sessionId}/entries", consumes = "application/json", produces = "application/json")
+    @ResponseStatus(HttpStatus.CREATED)
+    ResponseEntity<SessionEntryDDTO> addSessionEntryToSession(@PathVariable("sessionId") UUID sessionId, @Valid @RequestBody SessionEntryADTO sessionEntryADTO);
 }
 

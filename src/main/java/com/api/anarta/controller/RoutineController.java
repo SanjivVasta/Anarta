@@ -2,7 +2,9 @@ package com.api.anarta.controller;
 
 import com.api.anarta.dto.routine.RoutineADTO;
 import com.api.anarta.dto.routine.RoutineDDTO;
+import com.api.anarta.dto.session.SessionDDTO;
 import com.api.anarta.service.IRoutineService;
+import com.api.anarta.service.ISessionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ import java.util.UUID;
 public class RoutineController implements IRoutineController {
 
     private final IRoutineService routineService;
+    private final ISessionService sessionService;
 
     @Override
     public ResponseEntity<List<RoutineDDTO>> getAllRoutines() {
@@ -41,6 +44,16 @@ public class RoutineController implements IRoutineController {
     public ResponseEntity<Void> deleteRoutine(UUID id) {
         routineService.deleteRoutine(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<List<SessionDDTO>> getSessionsForRoutine(UUID id) {
+        return ResponseEntity.ok(sessionService.getSessionsForRoutine(id));
+    }
+
+    @Override
+    public ResponseEntity<SessionDDTO> addSessionToRoutine(UUID routineId, UUID sessionId) {
+        return ResponseEntity.ok(sessionService.addSessionToRoutine(sessionId, routineId));
     }
 }
 

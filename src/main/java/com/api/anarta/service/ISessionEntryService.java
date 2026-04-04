@@ -10,9 +10,13 @@ public interface ISessionEntryService {
 
     List<SessionEntryDDTO> getAllSessionEntries();
 
+    List<SessionEntryDDTO> getEntriesForSession(UUID sessionId);
+
     SessionEntryDDTO getSessionEntryById(UUID id);
 
     SessionEntryDDTO createSessionEntry(SessionEntryADTO dto);
+
+    SessionEntryDDTO addSessionEntryToSession(UUID sessionId, SessionEntryADTO dto);
 
     SessionEntryDDTO updateSessionEntry(UUID id, SessionEntryADTO dto);
 

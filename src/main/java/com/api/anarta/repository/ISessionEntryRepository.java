@@ -12,6 +12,8 @@ public interface ISessionEntryRepository {
 
     Optional<SessionEntry> findById(UUID id);
 
+    List<SessionEntry> findBySessionId(UUID sessionId);
+
     SessionEntry save(SessionEntry entry);
 
     void deleteById(UUID id);

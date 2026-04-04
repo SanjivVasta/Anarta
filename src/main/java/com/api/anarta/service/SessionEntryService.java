@@ -5,6 +5,7 @@ import com.api.anarta.dto.sessionentry.SessionEntryDDTO;
 import com.api.anarta.exception.NotFoundException;
 import com.api.anarta.mapper.SessionEntryMapper;
 import com.api.anarta.model.sessionentry.SessionEntry;
+import com.api.anarta.repository.ISessionRepository;
 import com.api.anarta.repository.ISessionEntryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,10 +18,18 @@ import java.util.UUID;
 public class SessionEntryService implements ISessionEntryService {
 
     private final ISessionEntryRepository sessionEntryRepository;
+    private final ISessionRepository sessionRepository;
 
     @Override
     public List<SessionEntryDDTO> getAllSessionEntries() {
         return sessionEntryRepository.findAll().stream()
+            .map(SessionEntryMapper::toDisplayDto)
+            .toList();
+    }
+
+    @Override
+    public List<SessionEntryDDTO> getEntriesForSession(UUID sessionId) {
+        return sessionEntryRepository.findBySessionId(sessionId).stream()
             .map(SessionEntryMapper::toDisplayDto)
             .toList();
     }
@@ -35,6 +44,18 @@ public class SessionEntryService implements ISessionEntryService {
     @Override
     public SessionEntryDDTO createSessionEntry(SessionEntryADTO dto) {
         SessionEntry entry = SessionEntryMapper.toModel(dto);
+        SessionEntry saved = sessionEntryRepository.save(entry);
+        return SessionEntryMapper.toDisplayDto(saved);
+    }
+
+    @Override
+    public SessionEntryDDTO addSessionEntryToSession(UUID sessionId, SessionEntryADTO dto) {
+        if (!sessionRepository.existsById(sessionId)) {
+            throw new NotFoundException("Session", sessionId);
+        }
+
+        SessionEntry entry = SessionEntryMapper.toModel(dto);
+        entry.setSessionId(sessionId);
         SessionEntry saved = sessionEntryRepository.save(entry);
         return SessionEntryMapper.toDisplayDto(saved);
     }
